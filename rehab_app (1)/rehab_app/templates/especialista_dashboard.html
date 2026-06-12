@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Especialista — RehabPro{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <p style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--blue); text-shadow:var(--glow-b); margin-bottom:0.3rem;">PANEL ESPECIALISTA</p>
+    <h1>Seguimiento de <span class="text-blue">Pacientes</span></h1>
+    <p style="color:#555; margin-top:0.3rem;">Dr./Dra. {{ session.nombre }}</p>
+  </div>
+  <div class="neon-line-blue"></div>
+
+  <div style="margin: 2rem 0;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+      <h3 style="font-size:0.85rem; letter-spacing:0.1em; color:var(--blue);">LISTA DE PACIENTES ({{ pacientes|length }})</h3>
+    </div>
+
+    {% if pacientes %}
+    <div class="grid-2">
+      {% for p in pacientes %}
+      <div class="card card-blue">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+          <div>
+            <h3 style="font-size:1rem; color:#fff; margin-bottom:0.2rem;">{{ p.nombre }}</h3>
+            <p style="font-size:0.8rem; color:#555;">{{ p.email }}</p>
+          </div>
+          <span class="badge badge-green">Activo</span>
+        </div>
+
+        {% if p.ultima_evaluacion %}
+        <div style="margin-bottom:1rem;">
+          <p style="font-size:0.75rem; color:#555; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.3rem;">Último puntaje</p>
+          <div style="display:flex; align-items:center; gap:0.8rem;">
+            <span style="font-family:'Orbitron',monospace; font-size:1.5rem; font-weight:900;
+              {% if p.ultima_evaluacion.puntaje <= 10 %}color:var(--red); text-shadow:var(--glow-r);
+              {% elif p.ultima_evaluacion.puntaje <= 20 %}color:var(--yellow); text-shadow:var(--glow-y);
+              {% else %}color:var(--green); text-shadow:var(--glow-g);{% endif %}">
+              {{ p.ultima_evaluacion.puntaje }}/30
+            </span>
+            <span class="badge
+              {% if p.ultima_evaluacion.puntaje <= 10 %}badge-red
+              {% elif p.ultima_evaluacion.puntaje <= 20 %}badge-yellow
+              {% else %}badge-green{% endif %}">
+              {{ p.ultima_evaluacion.nivel }}
+            </span>
+          </div>
+          <div class="progress-bar" style="margin-top:0.5rem;">
+            <div class="progress-fill {% if p.ultima_evaluacion.puntaje <= 10 %}red{% elif p.ultima_evaluacion.puntaje <= 20 %}yellow{% else %}green{% endif %}"
+                 style="width:{{ (p.ultima_evaluacion.puntaje / 30 * 100)|round }}%"></div>
+          </div>
+        </div>
+        {% else %}
+        <p style="color:#333; font-size:0.85rem; margin-bottom:1rem;">Sin evaluaciones registradas.</p>
+        {% endif %}
+
+        <a href="{{ url_for('ver_paciente', paciente_id=p._id) }}" class="btn btn-blue" style="font-size:0.8rem;">
+          Ver Historial →
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="card" style="text-align:center; padding:3rem; border-color:#1a1a1a;">
+      <p style="color:#333; font-size:1.1rem;">No hay pacientes registrados aún.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

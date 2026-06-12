@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Mi Programa — RehabPro{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <p style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--green); text-shadow:var(--glow-g); margin-bottom:0.3rem;">MI PROGRAMA</p>
+    <h1>Hola, <span class="text-yellow">{{ session.nombre }}</span></h1>
+    <p style="color:#555; margin-top:0.3rem;">Tu camino hacia la recuperación comienza aquí.</p>
+  </div>
+  <div class="neon-line-green"></div>
+
+  <!-- QUICK ACTIONS -->
+  <div style="display:flex; gap:1rem; flex-wrap:wrap; margin: 1.5rem 0;">
+    <a href="{{ url_for('evaluacion') }}" class="btn btn-green">📊 Hacer Evaluación</a>
+  </div>
+
+  <!-- MODULES -->
+  <h3 style="font-size:0.85rem; letter-spacing:0.1em; color:#555; margin-bottom:1rem; margin-top:1rem;">MÓDULOS DEL PROGRAMA</h3>
+  <div class="grid-2" style="margin-bottom:2.5rem;">
+    {% for m in modulos %}
+    {% set colors = {'yellow': 'yellow', 'blue': 'blue', 'green': 'green', 'red': 'red'} %}
+    {% set c = m.color %}
+    <div class="card card-{{ c }}" style="cursor:pointer;" onclick="window.location='{{ url_for('ver_modulo', numero=m.numero) }}'">
+      <div style="display:flex; align-items:center; gap:1rem; margin-bottom:0.8rem;">
+        <span style="font-size:2rem;">{{ m.icono }}</span>
+        <div>
+          <p style="font-size:0.7rem; letter-spacing:0.1em; color:var(--{{ c }}); text-shadow:var(--glow-{{ c }}); text-transform:uppercase; margin-bottom:0.1rem;">Módulo {{ m.numero }}</p>
+          <h3 style="font-size:0.95rem;">{{ m.titulo }}</h3>
+        </div>
+      </div>
+      <p style="font-size:0.85rem; color:#666; margin-bottom:1rem;">{{ m.descripcion[:100] }}...</p>
+      <a href="{{ url_for('ver_modulo', numero=m.numero) }}" class="btn btn-{{ c }}" style="font-size:0.8rem;">
+        Ver módulo →
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- PROGRESS CHART -->
+  {% if evaluaciones %}
+  <h3 style="font-size:0.85rem; letter-spacing:0.1em; color:#555; margin-bottom:1rem;">MI PROGRESO</h3>
+  <div class="card card-blue" style="margin-bottom:2rem;">
+    <canvas id="progressChart" height="80"></canvas>
+  </div>
+  {% endif %}
+
+  <!-- RECENT EVALUATIONS -->
+  {% if evaluaciones %}
+  <h3 style="font-size:0.85rem; letter-spacing:0.1em; color:#555; margin-bottom:1rem;">EVALUACIONES RECIENTES</h3>
+  <div class="card" style="border-color:#222;">
+    <table class="neon-table">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Puntaje</th>
+          <th>Nivel</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in evaluaciones %}
+        <tr>
+          <td style="color:#555; font-size:0.85rem;">{{ e.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+          <td>
+            <span style="font-family:'Orbitron',monospace; font-weight:700;
+              {% if e.puntaje <= 10 %}color:var(--red); text-shadow:var(--glow-r);
+              {% elif e.puntaje <= 20 %}color:var(--yellow); text-shadow:var(--glow-y);
+              {% else %}color:var(--green); text-shadow:var(--glow-g);{% endif %}">
+              {{ e.puntaje }}/30
+            </span>
+          </td>
+          <td>
+            <span class="badge
+              {% if e.puntaje <= 10 %}badge-red
+              {% elif e.puntaje <= 20 %}badge-yellow
+              {% else %}badge-green{% endif %}">
+              {{ e.nivel }}
+            </span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if evaluaciones %}
+<script>
+fetch('/api/stats')
+  .then(r => r.json())
+  .then(data => {
+    const ctx = document.getElementById('progressChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: data.map(d => d.fecha),
+        datasets: [{
+          label: 'Puntaje',
+          data: data.map(d => d.puntaje),
+          borderColor: '#00CFFF',
+          backgroundColor: 'rgba(0,207,255,0.08)',
+          borderWidth: 2,
+          pointBackgroundColor: '#00CFFF',
+          pointRadius: 5,
+          tension: 0.3,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { labels: { color: '#888', font: { family: 'Rajdhani', size: 12 } } }
+        },
+        scales: {
+          x: { ticks: { color: '#555' }, grid: { color: '#1a1a1a' } },
+          y: {
+            min: 0, max: 30,
+            ticks: { color: '#555', stepSize: 5 },
+            grid: { color: '#1a1a1a' }
+          }
+        }
+      }
+    });
+  });
+</script>
+{% endif %}
+{% endblock %}

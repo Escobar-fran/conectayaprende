@@ -1,0 +1,310 @@
+{% extends "base.html" %}
+{% block title %}Módulo 2 — Prevención y Control{% endblock %}
+
+{% block extra_head %}
+<style>
+/* ── INFOGRAFÍA ── */
+.infografia-wrap {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.infografia-header {
+  padding: 1rem 1.5rem 0.6rem;
+  border-bottom: 1px solid #1a1a1a;
+}
+.infografia-header p {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--blue);
+  text-shadow: var(--glow-b);
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+.infografia-header h3 { font-size: 1rem; color: #fff; }
+.infografia-svg { display: block; width: 100%; height: auto; }
+
+/* ── STEP CARDS ── */
+.steps-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.step-card {
+  background: #0d0d0d;
+  border: 1px solid #1e1e1e;
+  border-radius: 8px;
+  padding: 1.2rem;
+  position: relative;
+  transition: border-color .2s, box-shadow .2s;
+}
+.step-card:hover { border-color: var(--blue); box-shadow: var(--glow-b); }
+.step-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #111;
+  position: absolute;
+  top: 0.6rem; right: 0.8rem;
+  line-height: 1;
+  -webkit-text-stroke: 1px #222;
+}
+.step-icon { font-size: 1.6rem; margin-bottom: 0.5rem; display: block; }
+.step-card h4 { font-size: 0.85rem; color: var(--blue); text-shadow: var(--glow-b); margin-bottom: 0.3rem; font-family: 'Orbitron',monospace; }
+.step-card p  { font-size: 0.82rem; color: #777; line-height: 1.5; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div style="margin-bottom:1.5rem;">
+    <a href="{{ url_for('paciente_dashboard') }}" style="color:#555; font-size:0.85rem; text-decoration:none;">← Volver al programa</a>
+  </div>
+
+  <!-- HEADER -->
+  <div style="margin-bottom:2rem;">
+    <p style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--blue); text-shadow:var(--glow-b); margin-bottom:0.3rem;">MÓDULO 2 DE 4</p>
+    <h1 style="display:flex; align-items:center; gap:0.8rem;">
+      🛡️ <span class="text-blue">Prevención y Control</span>
+    </h1>
+    <div class="neon-line-blue" style="margin-top:1rem;"></div>
+  </div>
+
+  <div class="card card-blue" style="margin-bottom:2.5rem;">
+    <p style="font-size:1.05rem; color:#aaa; line-height:1.7;">
+      La prevención consiste en aplicar medidas que reduzcan el riesgo de desarrollar una dependencia al alcohol. Conocer los tipos de prevención y los factores que te protegen es el primer paso para mantenerte firme.
+    </p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       INFOGRAFÍA 1 — TIPOS DE PREVENCIÓN
+  ═══════════════════════════════════════════ -->
+  <div class="infografia-wrap">
+    <div class="infografia-header">
+      <p>Infografía 01</p>
+      <h3>Los 3 Tipos de Prevención</h3>
+    </div>
+    <svg class="infografia-svg" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" aria-label="Infografía: tipos de prevención">
+      <defs>
+        <filter id="glow-b"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="glow-g"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="glow-y"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <linearGradient id="bg-inf1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a0a0a"/><stop offset="100%" stop-color="#050508"/></linearGradient>
+      </defs>
+      <rect width="900" height="320" fill="url(#bg-inf1)"/>
+
+      <!-- Línea conectora -->
+      <line x1="160" y1="160" x2="740" y2="160" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="6,4"/>
+      <circle cx="160" cy="160" r="5" fill="#00CFFF" filter="url(#glow-b)"/>
+      <circle cx="450" cy="160" r="5" fill="#FFE600" filter="url(#glow-y)"/>
+      <circle cx="740" cy="160" r="5" fill="#00FF87" filter="url(#glow-g)"/>
+
+      <!-- CARD 1: Primaria -->
+      <rect x="40" y="50" width="240" height="220" rx="10" fill="#0d0d12" stroke="#00CFFF" stroke-width="1" opacity="0.7"/>
+      <rect x="40" y="50" width="240" height="4" rx="2" fill="#00CFFF" filter="url(#glow-b)"/>
+      <text x="160" y="110" text-anchor="middle" font-family="Arial" font-size="36">🎓</text>
+      <text x="160" y="145" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="#00CFFF" letter-spacing="2" filter="url(#glow-b)">PRIMARIA</text>
+      <text x="160" y="168" text-anchor="middle" font-family="Arial" font-size="12" fill="#888">Evitar el inicio</text>
+      <text x="160" y="192" text-anchor="middle" font-family="Arial" font-size="11" fill="#555">• Educación escolar</text>
+      <text x="160" y="210" text-anchor="middle" font-family="Arial" font-size="11" fill="#555">• Deporte y arte</text>
+      <text x="160" y="228" text-anchor="middle" font-family="Arial" font-size="11" fill="#555">• Talleres familiares</text>
+      <text x="160" y="250" text-anchor="middle" font-family="'Orbitron',monospace" font-size="10" fill="#00CFFF33">01</text>
+
+      <!-- CARD 2: Secundaria -->
+      <rect x="330" y="50" width="240" height="220" rx="10" fill="#0d0d12" stroke="#FFE600" stroke-width="1" opacity="0.7"/>
+      <rect x="330" y="50" width="240" height="4" rx="2" fill="#FFE600" filter="url(#glow-y)"/>
+      <text x="450" y="110" text-anchor="middle" font-family="Arial" font-size="36">🔍</text>
+      <text x="450" y="145" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="#FFE600" letter-spacing="2" filter="url(#glow-y)">SECUNDARIA</text>
+      <text x="450" y="168" text-anchor="middle" font-family="Arial" font-size="12" fill="#888">Detección temprana</text>
+      <text x="450" y="192" text-anchor="middle" font-family="Arial" font-size="11" fill="#555">• Cuestionarios de riesgo</text>
+      <text x="450" y="210" text-anchor="middle" font-family="Arial" font-size="11" fill="#555">• Entrevistas clínicas</text>
+      <text x="450" y="228" text-anchor="middle" font-family="Arial" font-size="11" fill="#555">• Seguimiento psicológico</text>
+      <text x="450" y="250" text-anchor="middle" font-family="'Orbitron',monospace" font-size="10" fill="#FFE60033">02</text>
+
+      <!-- CARD 3: Terciaria -->
+      <rect x="620" y="50" width="240" height="220" rx="10" fill="#0d0d12" stroke="#00FF87" stroke-width="1" opacity="0.7"/>
+      <rect x="620" y="50" width="240" height="4" rx="2" fill="#00FF87" filter="url(#glow-g)"/>
+      <text x="740" y="110" text-anchor="middle" font-family="Arial" font-size="36">🔄</text>
+      <text x="740" y="145" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="#00FF87" letter-spacing="2" filter="url(#glow-g)">TERCIARIA</text>
+      <text x="740" y="168" text-anchor="middle" font-family="Arial" font-size="12" fill="#888">Evitar recaídas</text>
+      <text x="740" y="192" text-anchor="middle" font-family="Arial" font-size="11" fill="#555">• Terapias grupales</text>
+      <text x="740" y="210" text-anchor="middle" font-family="Arial" font-size="11" fill="#555">• Grupos de apoyo (AA)</text>
+      <text x="740" y="228" text-anchor="middle" font-family="Arial" font-size="11" fill="#555">• Programas de rehab.</text>
+      <text x="740" y="250" text-anchor="middle" font-family="'Orbitron',monospace" font-size="10" fill="#00FF8733">03</text>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       INFOGRAFÍA 2 — FACTORES DE RIESGO VS PROTECCIÓN
+  ═══════════════════════════════════════════ -->
+  <div class="infografia-wrap">
+    <div class="infografia-header">
+      <p>Infografía 02</p>
+      <h3>Factores de Riesgo vs. Factores Protectores</h3>
+    </div>
+    <svg class="infografia-svg" viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" aria-label="Factores de riesgo vs protectores">
+      <defs>
+        <linearGradient id="bg-inf2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a0a0a"/><stop offset="100%" stop-color="#050508"/></linearGradient>
+        <filter id="gr"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="900" height="360" fill="url(#bg-inf2)"/>
+
+      <!-- Línea divisoria central -->
+      <line x1="450" y1="20" x2="450" y2="340" stroke="#222" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="450" y="16" text-anchor="middle" font-family="'Orbitron',monospace" font-size="9" fill="#333" letter-spacing="3">VS</text>
+
+      <!-- LADO IZQUIERDO: RIESGO -->
+      <text x="220" y="50" text-anchor="middle" font-family="'Orbitron',monospace" font-size="12" fill="#FF2D55" letter-spacing="3" filter="url(#gr)">⚠ RIESGO</text>
+
+      <!-- Barras riesgo -->
+      <rect x="60" y="70" width="0" height="28" rx="3" fill="#FF2D5520"/>
+      <rect x="60" y="70" width="340" height="28" rx="3" fill="#FF2D5515" stroke="#FF2D5530" stroke-width="1"/>
+      <rect x="60" y="70" width="310" height="28" rx="3" fill="#FF2D5525"/>
+      <text x="72" y="89" font-family="Arial" font-size="12" fill="#FF2D55">😟 Estrés y ansiedad crónica</text>
+      <text x="390" y="89" font-family="'Orbitron',monospace" font-size="10" fill="#FF2D5580">91%</text>
+
+      <rect x="60" y="108" width="280" height="28" rx="3" fill="#FF2D5520" stroke="#FF2D5530" stroke-width="1"/>
+      <text x="72" y="127" font-family="Arial" font-size="12" fill="#FF2D55">👨‍👩‍👦 Antecedentes familiares</text>
+      <text x="365" y="127" font-family="'Orbitron',monospace" font-size="10" fill="#FF2D5580">82%</text>
+
+      <rect x="60" y="146" width="250" height="28" rx="3" fill="#FF2D5515" stroke="#FF2D5330" stroke-width="1"/>
+      <text x="72" y="165" font-family="Arial" font-size="12" fill="#FF2D55">🍻 Presión social / amigos</text>
+      <text x="335" y="165" font-family="'Orbitron',monospace" font-size="10" fill="#FF2D5580">73%</text>
+
+      <rect x="60" y="184" width="200" height="28" rx="3" fill="#FF2D5512" stroke="#FF2D5325" stroke-width="1"/>
+      <text x="72" y="203" font-family="Arial" font-size="12" fill="#FF2D55">💔 Baja autoestima</text>
+      <text x="285" y="203" font-family="'Orbitron',monospace" font-size="10" fill="#FF2D5580">58%</text>
+
+      <rect x="60" y="222" width="170" height="28" rx="3" fill="#FF2D550e" stroke="#FF2D5320" stroke-width="1"/>
+      <text x="72" y="241" font-family="Arial" font-size="12" fill="#FF2D55">💼 Desempleo / economía</text>
+      <text x="255" y="241" font-family="'Orbitron',monospace" font-size="10" fill="#FF2D5580">50%</text>
+
+      <!-- LADO DERECHO: PROTECCIÓN -->
+      <text x="680" y="50" text-anchor="middle" font-family="'Orbitron',monospace" font-size="12" fill="#00FF87" letter-spacing="3" filter="url(#gr)">✓ PROTECCIÓN</text>
+
+      <rect x="460" y="70" width="360" height="28" rx="3" fill="#00FF8720" stroke="#00FF8730" stroke-width="1"/>
+      <text x="472" y="89" font-family="Arial" font-size="12" fill="#00FF87">🏠 Familia unida y comunicada</text>
+
+      <rect x="460" y="108" width="320" height="28" rx="3" fill="#00FF8718" stroke="#00FF8728" stroke-width="1"/>
+      <text x="472" y="127" font-family="Arial" font-size="12" fill="#00FF87">🎯 Metas personales claras</text>
+
+      <rect x="460" y="146" width="290" height="28" rx="3" fill="#00FF8715" stroke="#00FF8725" stroke-width="1"/>
+      <text x="472" y="165" font-family="Arial" font-size="12" fill="#00FF87">⚽ Actividades deportivas</text>
+
+      <rect x="460" y="184" width="250" height="28" rx="3" fill="#00FF8712" stroke="#00FF8720" stroke-width="1"/>
+      <text x="472" y="203" font-family="Arial" font-size="12" fill="#00FF87">📚 Educación y valores</text>
+
+      <rect x="460" y="222" width="210" height="28" rx="3" fill="#00FF870e" stroke="#00FF8718" stroke-width="1"/>
+      <text x="472" y="241" font-family="Arial" font-size="12" fill="#00FF87">🧘 Estabilidad emocional</text>
+
+      <!-- Footer -->
+      <text x="450" y="320" text-anchor="middle" font-family="Arial" font-size="11" fill="#333">A más factores protectores activos, menor probabilidad de desarrollar dependencia.</text>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       INFOGRAFÍA 3 — ESTRATEGIA DE CONTROL
+  ═══════════════════════════════════════════ -->
+  <div class="infografia-wrap">
+    <div class="infografia-header">
+      <p>Infografía 03</p>
+      <h3>5 Estrategias Clave de Control Personal</h3>
+    </div>
+    <svg class="infografia-svg" viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" aria-label="5 estrategias de control">
+      <defs>
+        <linearGradient id="bg-inf3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a0a0a"/><stop offset="100%" stop-color="#050508"/></linearGradient>
+        <filter id="gf3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="900" height="300" fill="url(#bg-inf3)"/>
+
+      <!-- Hexagonal path line -->
+      <polyline points="90,150 250,80 450,80 650,80 810,150 650,220 450,220 250,220 90,150"
+        fill="none" stroke="#00CFFF18" stroke-width="1" stroke-dasharray="4,4"/>
+
+      <!-- Estrategia 1 -->
+      <circle cx="90" cy="150" r="52" fill="#0d0d12" stroke="#00CFFF" stroke-width="1.5" opacity="0.9"/>
+      <circle cx="90" cy="150" r="52" fill="none" stroke="#00CFFF" stroke-width="1.5" filter="url(#gf3)" opacity="0.4"/>
+      <text x="90" y="138" text-anchor="middle" font-family="Arial" font-size="22">📖</text>
+      <text x="90" y="158" text-anchor="middle" font-family="'Orbitron',monospace" font-size="8" fill="#00CFFF" letter-spacing="1">EDUCACIÓN</text>
+      <text x="90" y="172" text-anchor="middle" font-family="Arial" font-size="9" fill="#555">Infórmate</text>
+
+      <!-- Estrategia 2 -->
+      <circle cx="270" cy="90" r="52" fill="#0d0d12" stroke="#FFE600" stroke-width="1.5" opacity="0.9"/>
+      <text x="270" y="78" text-anchor="middle" font-family="Arial" font-size="22">🏋️</text>
+      <text x="270" y="98" text-anchor="middle" font-family="'Orbitron',monospace" font-size="8" fill="#FFE600" letter-spacing="1">EJERCICIO</text>
+      <text x="270" y="112" text-anchor="middle" font-family="Arial" font-size="9" fill="#555">Mueve tu cuerpo</text>
+
+      <!-- Estrategia 3 -->
+      <circle cx="450" cy="150" r="62" fill="#0d0d12" stroke="#00FF87" stroke-width="2" opacity="0.95"/>
+      <circle cx="450" cy="150" r="62" fill="none" stroke="#00FF87" stroke-width="2" filter="url(#gf3)" opacity="0.5"/>
+      <text x="450" y="136" text-anchor="middle" font-family="Arial" font-size="28">🧠</text>
+      <text x="450" y="158" text-anchor="middle" font-family="'Orbitron',monospace" font-size="9" fill="#00FF87" letter-spacing="2">AUTOCONTROL</text>
+      <text x="450" y="174" text-anchor="middle" font-family="Arial" font-size="10" fill="#666">Gestiona emociones</text>
+
+      <!-- Estrategia 4 -->
+      <circle cx="630" cy="90" r="52" fill="#0d0d12" stroke="#FF2D55" stroke-width="1.5" opacity="0.9"/>
+      <text x="630" y="78" text-anchor="middle" font-family="Arial" font-size="22">👨‍👩‍👦</text>
+      <text x="630" y="98" text-anchor="middle" font-family="'Orbitron',monospace" font-size="8" fill="#FF2D55" letter-spacing="1">RED APOYO</text>
+      <text x="630" y="112" text-anchor="middle" font-family="Arial" font-size="9" fill="#555">Familia y amigos</text>
+
+      <!-- Estrategia 5 -->
+      <circle cx="810" cy="150" r="52" fill="#0d0d12" stroke="#00CFFF" stroke-width="1.5" opacity="0.9"/>
+      <text x="810" y="138" text-anchor="middle" font-family="Arial" font-size="22">🎯</text>
+      <text x="810" y="158" text-anchor="middle" font-family="'Orbitron',monospace" font-size="8" fill="#00CFFF" letter-spacing="1">METAS</text>
+      <text x="810" y="172" text-anchor="middle" font-family="Arial" font-size="9" fill="#555">Propósito diario</text>
+
+      <!-- Conectores numéricos -->
+      <text x="90"  y="217" text-anchor="middle" font-family="'Orbitron',monospace" font-size="9" fill="#00CFFF40">01</text>
+      <text x="270" y="158" text-anchor="middle" font-family="'Orbitron',monospace" font-size="9" fill="#FFE60040">02</text>
+      <text x="450" y="232" text-anchor="middle" font-family="'Orbitron',monospace" font-size="9" fill="#00FF8740">03</text>
+      <text x="630" y="158" text-anchor="middle" font-family="'Orbitron',monospace" font-size="9" fill="#FF2D5540">04</text>
+      <text x="810" y="217" text-anchor="middle" font-family="'Orbitron',monospace" font-size="9" fill="#00CFFF40">05</text>
+    </svg>
+  </div>
+
+  <!-- STEP CARDS (contenido textual) -->
+  <h3 style="font-size:0.8rem; letter-spacing:0.15em; color:#444; text-transform:uppercase; margin-bottom:1rem;">Detalle de cada estrategia</h3>
+  <div class="steps-row">
+    <div class="step-card">
+      <span class="step-num">01</span>
+      <span class="step-icon">📖</span>
+      <h4>Educación Continua</h4>
+      <p>Infórmate sobre los riesgos reales del alcohol. El conocimiento rompe mitos y fortalece la decisión de no consumir.</p>
+    </div>
+    <div class="step-card">
+      <span class="step-num">02</span>
+      <span class="step-icon">🏋️</span>
+      <h4>Actividad Física</h4>
+      <p>El ejercicio libera endorfinas naturales que reducen la ansiedad y el estrés, principales detonadores del consumo.</p>
+    </div>
+    <div class="step-card">
+      <span class="step-num">03</span>
+      <span class="step-icon">🧠</span>
+      <h4>Autocontrol Emocional</h4>
+      <p>Técnicas de respiración, meditación y mindfulness para manejar emociones sin recurrir a sustancias.</p>
+    </div>
+    <div class="step-card">
+      <span class="step-num">04</span>
+      <span class="step-icon">👨‍👩‍👦</span>
+      <h4>Red de Apoyo</h4>
+      <p>Rodearse de familia y amigos positivos que refuercen la sobriedad y aporten contención emocional.</p>
+    </div>
+    <div class="step-card">
+      <span class="step-num">05</span>
+      <span class="step-icon">🎯</span>
+      <h4>Metas Personales</h4>
+      <p>Tener objetivos claros a corto y largo plazo da sentido al esfuerzo y reduce el vacío que lleva al consumo.</p>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-top:2rem; margin-bottom:3rem;">
+    <a href="{{ url_for('ver_modulo', numero=1) }}" class="btn btn-blue">← Módulo anterior</a>
+    <a href="{{ url_for('ver_modulo', numero=3) }}" class="btn btn-blue">Siguiente módulo →</a>
+  </div>
+</div>
+{% endblock %}

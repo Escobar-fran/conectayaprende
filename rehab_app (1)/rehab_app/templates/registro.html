@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Registro — RehabPro{% endblock %}
+
+{% block content %}
+<div style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:2rem;">
+  <div style="width:100%; max-width:440px;">
+
+    <div style="text-align:center; margin-bottom:2.5rem;">
+      <a href="/" style="font-family:'Orbitron',monospace; font-size:1.4rem; font-weight:900; color:var(--yellow); text-shadow:var(--glow-y); text-decoration:none;">⚡ REHABPRO</a>
+      <p style="color:#555; margin-top:0.5rem; font-size:0.9rem; letter-spacing:0.05em;">CREAR CUENTA</p>
+    </div>
+
+    <div class="card card-yellow">
+      <h2 class="text-yellow" style="margin-bottom:1.5rem; font-size:1rem;">NUEVO REGISTRO</h2>
+
+      <form method="POST">
+        <div class="form-group">
+          <label>Nombre Completo</label>
+          <input type="text" name="nombre" class="form-control" placeholder="Juan Pérez" required>
+        </div>
+        <div class="form-group">
+          <label>Correo Electrónico</label>
+          <input type="email" name="email" class="form-control" placeholder="tu@correo.com" required>
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" name="password" class="form-control" placeholder="Mínimo 6 caracteres" required>
+        </div>
+        <div class="form-group">
+          <label>Tipo de Usuario</label>
+          <select name="rol" class="form-control">
+            <option value="paciente">Paciente</option>
+            <option value="especialista">Especialista</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-yellow" style="width:100%; justify-content:center; margin-top:0.5rem;">
+          Registrarme →
+        </button>
+      </form>
+
+      <div class="divider"></div>
+      <p style="text-align:center; font-size:0.85rem; color:#555;">
+        ¿Ya tienes cuenta? <a href="{{ url_for('login') }}" style="color:var(--blue);">Inicia sesión</a>
+      </p>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

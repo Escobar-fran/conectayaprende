@@ -1,0 +1,357 @@
+{% extends "base.html" %}
+{% block title %}Módulo 4 — Motivación y Reintegración{% endblock %}
+
+{% block extra_head %}
+<style>
+.frases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.frase-card {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.frase-card:hover { transform: translateY(-3px); }
+.frase-img {
+  width: 100%;
+  aspect-ratio: 16/7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.frase-img svg { width: 100%; height: 100%; display: block; }
+.frase-body { padding: 1.2rem 1.4rem; }
+.frase-quote {
+  font-size: 0.97rem;
+  color: #ccc;
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+  position: relative;
+  padding-left: 1rem;
+}
+.frase-quote::before {
+  content: '"';
+  position: absolute;
+  left: 0;
+  top: -0.2rem;
+  font-size: 1.8rem;
+  line-height: 1;
+  opacity: 0.3;
+  font-style: normal;
+}
+.frase-autor { font-size: 0.75rem; color: #444; letter-spacing: 0.05em; }
+
+/* beneficios */
+.beneficios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.beneficio-card {
+  background: #0d0d0d;
+  border: 1px solid #1a1a1a;
+  border-radius: 8px;
+  padding: 1.3rem;
+  text-align: center;
+  transition: border-color .2s, box-shadow .2s;
+}
+.beneficio-card:hover { border-color: var(--red); box-shadow: var(--glow-r); }
+.beneficio-icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+.beneficio-card h4 { font-size: 0.8rem; color: var(--red); text-shadow: var(--glow-r); margin-bottom: 0.3rem; font-family:'Orbitron',monospace; }
+.beneficio-card p  { font-size: 0.8rem; color: #555; line-height: 1.4; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div style="margin-bottom:1.5rem;">
+    <a href="{{ url_for('paciente_dashboard') }}" style="color:#555; font-size:0.85rem; text-decoration:none;">← Volver al programa</a>
+  </div>
+
+  <!-- HEADER -->
+  <div style="margin-bottom:2rem;">
+    <p style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--red); text-shadow:var(--glow-r); margin-bottom:0.3rem;">MÓDULO 4 DE 4</p>
+    <h1 style="display:flex; align-items:center; gap:0.8rem;">
+      ❤️ <span class="text-red">Motivación y Reintegración</span>
+    </h1>
+    <div class="neon-line-red" style="margin-top:1rem;"></div>
+  </div>
+
+  <div class="card card-red" style="margin-bottom:2.5rem;">
+    <p style="font-size:1.05rem; color:#aaa; line-height:1.7;">
+      La motivación es el motor de toda recuperación duradera. Las siguientes frases, junto con los beneficios reales de la sobriedad, están aquí para acompañarte en cada momento difícil.
+    </p>
+  </div>
+
+  <!-- ════ FRASES CON IMÁGENES ════ -->
+  <h3 style="font-size:0.8rem; letter-spacing:0.15em; color:#444; text-transform:uppercase; margin-bottom:1.2rem;">Frases que inspiran el cambio</h3>
+  <div class="frases-grid">
+
+    <!-- Frase 1 -->
+    <div class="frase-card" style="border-color:#FF2D5530;">
+      <div class="frase-img" style="background:#0a0005;">
+        <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="fg1" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#FF2D5520"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            <filter id="f1"><feGaussianBlur stdDeviation="4"/></filter>
+          </defs>
+          <rect width="400" height="140" fill="#060003"/>
+          <ellipse cx="200" cy="70" rx="160" ry="55" fill="url(#fg1)"/>
+          <!-- Sol / amanecer estilizado -->
+          <circle cx="200" cy="100" r="45" fill="none" stroke="#FF2D55" stroke-width="1" opacity="0.3" filter="url(#f1)"/>
+          <circle cx="200" cy="100" r="28" fill="#FF2D5518" stroke="#FF2D55" stroke-width="1.5"/>
+          <circle cx="200" cy="100" r="14" fill="#FF2D5530"/>
+          <!-- Rayos -->
+          <line x1="200" y1="62" x2="200" y2="50" stroke="#FF2D55" stroke-width="1.5" opacity="0.6"/>
+          <line x1="225" y1="70" x2="235" y2="62" stroke="#FF2D55" stroke-width="1.5" opacity="0.6"/>
+          <line x1="232" y1="95" x2="244" y2="91" stroke="#FF2D55" stroke-width="1.5" opacity="0.6"/>
+          <line x1="175" y1="70" x2="165" y2="62" stroke="#FF2D55" stroke-width="1.5" opacity="0.6"/>
+          <line x1="168" y1="95" x2="156" y2="91" stroke="#FF2D55" stroke-width="1.5" opacity="0.6"/>
+          <!-- Horizonte -->
+          <line x1="80" y1="115" x2="320" y2="115" stroke="#FF2D5540" stroke-width="1"/>
+          <!-- Persona silueta -->
+          <circle cx="200" cy="85" r="5" fill="#FF2D55" opacity="0.9"/>
+          <line x1="200" y1="90" x2="200" y2="108" stroke="#FF2D55" stroke-width="2" opacity="0.8"/>
+          <line x1="193" y1="97" x2="207" y2="97" stroke="#FF2D55" stroke-width="2" opacity="0.7"/>
+          <line x1="200" y1="108" x2="194" y2="118" stroke="#FF2D55" stroke-width="2" opacity="0.7"/>
+          <line x1="200" y1="108" x2="206" y2="118" stroke="#FF2D55" stroke-width="2" opacity="0.7"/>
+          <text x="200" y="30" text-anchor="middle" font-family="'Georgia',serif" font-size="13" fill="#FF2D55" opacity="0.8">Cada día es un nuevo comienzo</text>
+        </svg>
+      </div>
+      <div class="frase-body">
+        <p class="frase-quote">Cada día sin alcohol es una victoria que merece celebrarse.</p>
+        <span class="frase-autor">— Programa de Rehabilitación</span>
+      </div>
+    </div>
+
+    <!-- Frase 2 -->
+    <div class="frase-card" style="border-color:#FFE60030;">
+      <div class="frase-img" style="background:#06050a;">
+        <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="fg2" cx="30%" cy="50%" r="70%"><stop offset="0%" stop-color="#FFE60015"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            <filter id="f2"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <rect width="400" height="140" fill="#05040a"/>
+          <rect width="400" height="140" fill="url(#fg2)"/>
+          <!-- Camino / sendero -->
+          <polygon points="175,130 225,130 260,20 140,20" fill="#FFE60008" stroke="#FFE60020" stroke-width="1"/>
+          <line x1="200" y1="130" x2="200" y2="20" stroke="#FFE600" stroke-width="1" stroke-dasharray="4,6" opacity="0.4"/>
+          <!-- Pies subiendo -->
+          <circle cx="195" cy="115" r="5" fill="#FFE60050"/>
+          <circle cx="205" cy="100" r="5" fill="#FFE60060"/>
+          <circle cx="196" cy="85"  r="5" fill="#FFE60070"/>
+          <circle cx="204" cy="70"  r="5" fill="#FFE60080"/>
+          <circle cx="197" cy="55"  r="5" fill="#FFE60090"/>
+          <circle cx="203" cy="40"  r="6" fill="#FFE600" filter="url(#f2)"/>
+          <!-- Estrella destino -->
+          <polygon points="200,18 203,26 211,26 205,31 207,39 200,34 193,39 195,31 189,26 197,26"
+            fill="#FFE600" opacity="0.9" filter="url(#f2)"/>
+          <text x="200" y="10" text-anchor="middle" font-family="Arial" font-size="9" fill="#FFE60070" letter-spacing="2">TU META</text>
+        </svg>
+      </div>
+      <div class="frase-body">
+        <p class="frase-quote">Tu recuperación vale cada esfuerzo. Cada paso te acerca a quien quieres ser.</p>
+        <span class="frase-autor">— Módulo de Motivación</span>
+      </div>
+    </div>
+
+    <!-- Frase 3 -->
+    <div class="frase-card" style="border-color:#00FF8730;">
+      <div class="frase-img" style="background:#02080a;">
+        <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="fg3" cx="50%" cy="60%" r="60%"><stop offset="0%" stop-color="#00FF8718"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            <filter id="f3"><feGaussianBlur stdDeviation="3.5"/></filter>
+          </defs>
+          <rect width="400" height="140" fill="#020808"/>
+          <rect width="400" height="140" fill="url(#fg3)"/>
+          <!-- Árbol creciendo -->
+          <line x1="200" y1="130" x2="200" y2="60" stroke="#00FF87" stroke-width="2" opacity="0.6"/>
+          <!-- Ramas -->
+          <line x1="200" y1="100" x2="170" y2="80" stroke="#00FF87" stroke-width="1.5" opacity="0.5"/>
+          <line x1="200" y1="90"  x2="230" y2="68" stroke="#00FF87" stroke-width="1.5" opacity="0.5"/>
+          <line x1="200" y1="80"  x2="165" y2="60" stroke="#00FF87" stroke-width="1.5" opacity="0.5"/>
+          <line x1="200" y1="75"  x2="235" y2="55" stroke="#00FF87" stroke-width="1.5" opacity="0.5"/>
+          <!-- Hojas -->
+          <circle cx="170" cy="80" r="10" fill="#00FF8720" stroke="#00FF8740" stroke-width="1"/>
+          <circle cx="230" cy="68" r="10" fill="#00FF8720" stroke="#00FF8740" stroke-width="1"/>
+          <circle cx="165" cy="60" r="12" fill="#00FF8725" stroke="#00FF8745" stroke-width="1"/>
+          <circle cx="235" cy="55" r="12" fill="#00FF8725" stroke="#00FF8745" stroke-width="1"/>
+          <circle cx="200" cy="55" r="16" fill="#00FF8730" stroke="#00FF87" stroke-width="1.5" filter="url(#f3)"/>
+          <!-- Raíces -->
+          <line x1="200" y1="130" x2="178" y2="138" stroke="#00FF87" stroke-width="1" opacity="0.3"/>
+          <line x1="200" y1="130" x2="222" y2="138" stroke="#00FF87" stroke-width="1" opacity="0.3"/>
+          <text x="200" y="28" text-anchor="middle" font-family="Arial" font-size="11" fill="#00FF8780">CRECIMIENTO PERSONAL</text>
+        </svg>
+      </div>
+      <div class="frase-body">
+        <p class="frase-quote">El cambio comienza con una decisión. Tú ya tomaste la más valiente.</p>
+        <span class="frase-autor">— RehabPro</span>
+      </div>
+    </div>
+
+    <!-- Frase 4 -->
+    <div class="frase-card" style="border-color:#00CFFF30;">
+      <div class="frase-img" style="background:#00050a;">
+        <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="fg4" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#00CFFF15"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            <filter id="f4"><feGaussianBlur stdDeviation="4"/></filter>
+          </defs>
+          <rect width="400" height="140" fill="#00050a"/>
+          <rect width="400" height="140" fill="url(#fg4)"/>
+          <!-- Figuras familia -->
+          <!-- Adulto 1 -->
+          <circle cx="175" cy="60" r="9" fill="#00CFFF30" stroke="#00CFFF60" stroke-width="1.5"/>
+          <line x1="175" y1="69" x2="175" y2="95" stroke="#00CFFF" stroke-width="2" opacity="0.7"/>
+          <line x1="163" y1="80" x2="187" y2="80" stroke="#00CFFF" stroke-width="2" opacity="0.6"/>
+          <line x1="175" y1="95" x2="167" y2="115" stroke="#00CFFF" stroke-width="2" opacity="0.6"/>
+          <line x1="175" y1="95" x2="183" y2="115" stroke="#00CFFF" stroke-width="2" opacity="0.6"/>
+          <!-- Adulto 2 -->
+          <circle cx="225" cy="60" r="9" fill="#00CFFF30" stroke="#00CFFF60" stroke-width="1.5"/>
+          <line x1="225" y1="69" x2="225" y2="95" stroke="#00CFFF" stroke-width="2" opacity="0.7"/>
+          <line x1="213" y1="80" x2="237" y2="80" stroke="#00CFFF" stroke-width="2" opacity="0.6"/>
+          <line x1="225" y1="95" x2="217" y2="115" stroke="#00CFFF" stroke-width="2" opacity="0.6"/>
+          <line x1="225" y1="95" x2="233" y2="115" stroke="#00CFFF" stroke-width="2" opacity="0.6"/>
+          <!-- Niño -->
+          <circle cx="200" cy="70" r="7" fill="#00CFFF40" stroke="#00CFFF80" stroke-width="1.5"/>
+          <line x1="200" y1="77" x2="200" y2="98" stroke="#00CFFF" stroke-width="1.5" opacity="0.8"/>
+          <line x1="192" y1="86" x2="208" y2="86" stroke="#00CFFF" stroke-width="1.5" opacity="0.7"/>
+          <line x1="200" y1="98" x2="194" y2="112" stroke="#00CFFF" stroke-width="1.5" opacity="0.7"/>
+          <line x1="200" y1="98" x2="206" y2="112" stroke="#00CFFF" stroke-width="1.5" opacity="0.7"/>
+          <!-- Manos unidas -->
+          <line x1="184" y1="80" x2="192" y2="86" stroke="#00CFFF" stroke-width="1.5" opacity="0.5" stroke-dasharray="2,2"/>
+          <line x1="216" y1="80" x2="208" y2="86" stroke="#00CFFF" stroke-width="1.5" opacity="0.5" stroke-dasharray="2,2"/>
+          <!-- Corazón arriba -->
+          <text x="200" y="35" text-anchor="middle" font-family="Arial" font-size="20" fill="#00CFFF" opacity="0.8" filter="url(#f4)">❤</text>
+          <text x="200" y="22" text-anchor="middle" font-family="Arial" font-size="9" fill="#00CFFF60" letter-spacing="2">FAMILIA UNIDA</text>
+        </svg>
+      </div>
+      <div class="frase-body">
+        <p class="frase-quote">Tu familia aprecia cada paso que das. No estás solo en este camino.</p>
+        <span class="frase-autor">— Reintegración Familiar</span>
+      </div>
+    </div>
+
+    <!-- Frase 5 -->
+    <div class="frase-card" style="border-color:#FF2D5530;">
+      <div class="frase-img" style="background:#08020a;">
+        <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="fg5" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#FF2D5512"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            <filter id="f5"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <rect width="400" height="140" fill="#07010a"/>
+          <rect width="400" height="140" fill="url(#fg5)"/>
+          <!-- Flecha hacia arriba con escalones -->
+          <rect x="185" y="105" width="30" height="15" rx="2" fill="#FF2D5515" stroke="#FF2D5540" stroke-width="1"/>
+          <rect x="175" y="88"  width="50" height="18" rx="2" fill="#FF2D5518" stroke="#FF2D5545" stroke-width="1"/>
+          <rect x="163" y="70"  width="74" height="19" rx="2" fill="#FF2D5520" stroke="#FF2D5550" stroke-width="1"/>
+          <rect x="150" y="50"  width="100" height="21" rx="2" fill="#FF2D5525" stroke="#FF2D5560" stroke-width="1"/>
+          <!-- Punta flecha -->
+          <polygon points="200,18 220,50 180,50" fill="#FF2D55" opacity="0.9" filter="url(#f5)"/>
+          <!-- Textos en escalones -->
+          <text x="200" y="118" text-anchor="middle" font-family="Arial" font-size="8" fill="#FF2D5570">Inicio</text>
+          <text x="200" y="101" text-anchor="middle" font-family="Arial" font-size="8" fill="#FF2D5580">Decisión</text>
+          <text x="200" y="83"  text-anchor="middle" font-family="Arial" font-size="8" fill="#FF2D5590">Acción</text>
+          <text x="200" y="64"  text-anchor="middle" font-family="Arial" font-size="9" fill="#FF2D55">Constancia</text>
+          <text x="200" y="36"  text-anchor="middle" font-family="'Orbitron',monospace" font-size="8" fill="#fff" opacity="0.9">LIBERTAD</text>
+        </svg>
+      </div>
+      <div class="frase-body">
+        <p class="frase-quote">Lo importante no es cuántas veces caes, sino cuántas veces te levantas.</p>
+        <span class="frase-autor">— Proverbio de recuperación</span>
+      </div>
+    </div>
+
+    <!-- Frase 6 -->
+    <div class="frase-card" style="border-color:#FFE60030;">
+      <div class="frase-img" style="background:#07060a;">
+        <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="fg6" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#FFE60015"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            <filter id="f6"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <rect width="400" height="140" fill="#06050a"/>
+          <rect width="400" height="140" fill="url(#fg6)"/>
+          <!-- Calendario / reloj -->
+          <rect x="155" y="35" width="90" height="80" rx="6" fill="#FFE60008" stroke="#FFE60030" stroke-width="1.5"/>
+          <!-- Cabecera calendario -->
+          <rect x="155" y="35" width="90" height="18" rx="6" fill="#FFE60020"/>
+          <text x="200" y="49" text-anchor="middle" font-family="'Orbitron',monospace" font-size="9" fill="#FFE600">HOY</text>
+          <!-- Grid días -->
+          <text x="170" y="72" text-anchor="middle" font-family="Arial" font-size="9" fill="#555">L</text>
+          <text x="182" y="72" text-anchor="middle" font-family="Arial" font-size="9" fill="#555">M</text>
+          <text x="194" y="72" text-anchor="middle" font-family="Arial" font-size="9" fill="#555">M</text>
+          <text x="206" y="72" text-anchor="middle" font-family="Arial" font-size="9" fill="#555">J</text>
+          <text x="218" y="72" text-anchor="middle" font-family="Arial" font-size="9" fill="#555">V</text>
+          <text x="230" y="72" text-anchor="middle" font-family="Arial" font-size="9" fill="#FF2D5570">S</text>
+          <!-- Marcas check -->
+          <text x="170" y="88" text-anchor="middle" font-family="Arial" font-size="11" fill="#00FF87">✓</text>
+          <text x="182" y="88" text-anchor="middle" font-family="Arial" font-size="11" fill="#00FF87">✓</text>
+          <text x="194" y="88" text-anchor="middle" font-family="Arial" font-size="11" fill="#00FF87">✓</text>
+          <text x="206" y="88" text-anchor="middle" font-family="Arial" font-size="11" fill="#00FF87">✓</text>
+          <text x="218" y="88" text-anchor="middle" font-family="Arial" font-size="11" fill="#00FF87">✓</text>
+          <text x="230" y="88" text-anchor="middle" font-family="Arial" font-size="11" fill="#00FF87">✓</text>
+          <!-- Racha -->
+          <text x="200" y="108" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="#FFE600" filter="url(#f6)">6 días</text>
+          <!-- Estrella animada -->
+          <text x="140" y="80" font-family="Arial" font-size="22" fill="#FFE600" opacity="0.7" filter="url(#f6)">⭐</text>
+          <text x="248" y="80" font-family="Arial" font-size="22" fill="#FFE600" opacity="0.7" filter="url(#f6)">⭐</text>
+        </svg>
+      </div>
+      <div class="frase-body">
+        <p class="frase-quote">Cada avance cuenta. Hoy puede ser el inicio de una nueva vida.</p>
+        <span class="frase-autor">— RehabPro</span>
+      </div>
+    </div>
+
+  </div><!-- /frases-grid -->
+
+  <!-- ════ BENEFICIOS DE LA RECUPERACIÓN ════ -->
+  <h3 style="font-size:0.8rem; letter-spacing:0.15em; color:#444; text-transform:uppercase; margin-bottom:1.2rem;">Beneficios reales de la recuperación</h3>
+  <div class="beneficios-grid">
+    <div class="beneficio-card">
+      <span class="beneficio-icon">💪</span>
+      <h4>Salud Física</h4>
+      <p>Más energía, mejor sueño y alimentación. El cuerpo se recupera notablemente.</p>
+    </div>
+    <div class="beneficio-card">
+      <span class="beneficio-icon">👨‍👩‍👧</span>
+      <h4>Familia</h4>
+      <p>Recuperación de la confianza, mejor comunicación y convivencia familiar.</p>
+    </div>
+    <div class="beneficio-card">
+      <span class="beneficio-icon">💰</span>
+      <h4>Economía</h4>
+      <p>Menos gastos en alcohol. Mejor administración y estabilidad financiera.</p>
+    </div>
+    <div class="beneficio-card">
+      <span class="beneficio-icon">🧠</span>
+      <h4>Mental</h4>
+      <p>Mayor claridad, menor ansiedad, mejor manejo de emociones y autoestima.</p>
+    </div>
+    <div class="beneficio-card">
+      <span class="beneficio-icon">🏆</span>
+      <h4>Logros</h4>
+      <p>Cumplimiento de objetivos, crecimiento personal y nuevas oportunidades.</p>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-top:1rem; margin-bottom:3rem;">
+    <a href="{{ url_for('ver_modulo', numero=3) }}" class="btn btn-red">← Módulo anterior</a>
+    <a href="{{ url_for('evaluacion') }}" class="btn btn-green">Hacer Evaluación →</a>
+  </div>
+</div>
+{% endblock %}

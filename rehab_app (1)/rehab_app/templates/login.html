@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Iniciar Sesión — RehabPro{% endblock %}
+
+{% block content %}
+<div style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:2rem;">
+  <div style="width:100%; max-width:420px;">
+
+    <div style="text-align:center; margin-bottom:2.5rem;">
+      <a href="/" style="font-family:'Orbitron',monospace; font-size:1.4rem; font-weight:900; color:var(--yellow); text-shadow:var(--glow-y); text-decoration:none;">⚡ REHABPRO</a>
+      <p style="color:#555; margin-top:0.5rem; font-size:0.9rem; letter-spacing:0.05em;">ACCESO AL SISTEMA</p>
+    </div>
+
+    <div class="card card-blue">
+      <h2 class="text-blue" style="margin-bottom:1.5rem; font-size:1rem;">INICIAR SESIÓN</h2>
+
+      <form method="POST">
+        <div class="form-group">
+          <label>Correo Electrónico</label>
+          <input type="email" name="email" class="form-control" placeholder="tu@correo.com" required>
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-blue" style="width:100%; justify-content:center; margin-top:0.5rem;">
+          Entrar →
+        </button>
+      </form>
+
+      <div class="divider"></div>
+      <p style="text-align:center; font-size:0.85rem; color:#555;">
+        ¿Sin cuenta? <a href="{{ url_for('registro') }}" style="color:var(--yellow);">Regístrate aquí</a>
+      </p>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

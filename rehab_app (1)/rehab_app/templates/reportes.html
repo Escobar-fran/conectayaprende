@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Reportes — RehabPro{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <a href="{{ url_for('admin_dashboard') }}" style="color:#555; font-size:0.85rem; text-decoration:none; display:block; margin-bottom:0.5rem;">← Volver al admin</a>
+    <p style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--yellow); text-shadow:var(--glow-y); margin-bottom:0.3rem;">ADMINISTRACIÓN</p>
+    <h1>Reportes de <span class="text-yellow">Evaluaciones</span></h1>
+  </div>
+  <div class="neon-line-yellow"></div>
+
+  <div style="margin-top:2rem;">
+    {% if evaluaciones %}
+    <div class="card" style="border-color:#222; overflow-x:auto;">
+      <table class="neon-table">
+        <thead>
+          <tr>
+            <th>Paciente</th>
+            <th>Fecha</th>
+            <th>Puntaje</th>
+            <th>Nivel</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in evaluaciones %}
+          <tr>
+            <td style="font-weight:600;">{{ e.nombre_usuario }}</td>
+            <td style="color:#555; font-size:0.85rem;">{{ e.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+            <td>
+              <span style="font-family:'Orbitron',monospace; font-weight:700;
+                {% if e.puntaje <= 10 %}color:var(--red); text-shadow:var(--glow-r);
+                {% elif e.puntaje <= 20 %}color:var(--yellow); text-shadow:var(--glow-y);
+                {% else %}color:var(--green); text-shadow:var(--glow-g);{% endif %}">
+                {{ e.puntaje }}/30
+              </span>
+            </td>
+            <td>
+              <span class="badge
+                {% if e.puntaje <= 10 %}badge-red
+                {% elif e.puntaje <= 20 %}badge-yellow
+                {% else %}badge-green{% endif %}">
+                {{ e.nivel }}
+              </span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="card" style="text-align:center; padding:3rem; border-color:#1a1a1a;">
+      <p style="color:#333;">No hay evaluaciones registradas todavía.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

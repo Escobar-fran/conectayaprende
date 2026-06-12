@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Paciente {{ paciente.nombre }} — RehabPro{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div style="margin-bottom:1.5rem;">
+    <a href="{{ url_for('especialista_dashboard') }}" style="color:#555; font-size:0.85rem; text-decoration:none;">← Volver a pacientes</a>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:1.5rem; margin-bottom:2rem; flex-wrap:wrap;">
+    <div style="width:60px; height:60px; border-radius:50%; background:#0d0d0d; border:2px solid var(--blue); box-shadow:var(--glow-b); display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0;">
+      👤
+    </div>
+    <div>
+      <p style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--blue); text-shadow:var(--glow-b); margin-bottom:0.2rem;">PERFIL DEL PACIENTE</p>
+      <h1 style="font-size:1.5rem;">{{ paciente.nombre }}</h1>
+      <p style="color:#555; font-size:0.85rem;">{{ paciente.email }}</p>
+    </div>
+  </div>
+  <div class="neon-line-blue"></div>
+
+  <div style="margin-top:2rem;">
+    <h3 style="font-size:0.85rem; letter-spacing:0.1em; color:#555; margin-bottom:1rem;">HISTORIAL DE EVALUACIONES ({{ evaluaciones|length }})</h3>
+
+    {% if evaluaciones %}
+    <div class="card" style="border-color:#222; overflow-x:auto;">
+      <table class="neon-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Fecha</th>
+            <th>Puntaje</th>
+            <th>Nivel</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i, e in enumerate(evaluaciones) %}
+          <tr>
+            <td style="color:#333; font-family:'Orbitron',monospace; font-size:0.75rem;">{{ loop.index }}</td>
+            <td style="color:#555; font-size:0.85rem;">{{ e.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+            <td>
+              <span style="font-family:'Orbitron',monospace; font-weight:700;
+                {% if e.puntaje <= 10 %}color:var(--red); text-shadow:var(--glow-r);
+                {% elif e.puntaje <= 20 %}color:var(--yellow); text-shadow:var(--glow-y);
+                {% else %}color:var(--green); text-shadow:var(--glow-g);{% endif %}">
+                {{ e.puntaje }}/30
+              </span>
+            </td>
+            <td>
+              <span class="badge
+                {% if e.puntaje <= 10 %}badge-red
+                {% elif e.puntaje <= 20 %}badge-yellow
+                {% else %}badge-green{% endif %}">
+                {{ e.nivel }}
+              </span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="card" style="text-align:center; padding:2rem; border-color:#1a1a1a;">
+      <p style="color:#333;">Este paciente aún no ha realizado evaluaciones.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

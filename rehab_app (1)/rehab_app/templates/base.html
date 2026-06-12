@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}RehabPro — Rehabilitación del Alcoholismo{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  {% if session.user_id %}
+  <nav class="navbar">
+    <a href="/" class="nav-brand">⚡ REHABPRO</a>
+    <div class="nav-links">
+      {% if session.rol == 'admin' %}
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('reportes') }}">Reportes</a>
+      {% elif session.rol == 'especialista' %}
+        <a href="{{ url_for('especialista_dashboard') }}">Mis Pacientes</a>
+      {% else %}
+        <a href="{{ url_for('paciente_dashboard') }}">Inicio</a>
+        <a href="{{ url_for('evaluacion') }}">Evaluación</a>
+      {% endif %}
+      <a href="{{ url_for('logout') }}" style="color: var(--red);">Salir</a>
+    </div>
+  </nav>
+  {% endif %}
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="flash-msg flash-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Admin — RehabPro{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <p style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--red); text-shadow:var(--glow-r); margin-bottom:0.3rem;">PANEL DE CONTROL</p>
+    <h1>Dashboard <span class="text-red">Admin</span></h1>
+    <p style="color:#555; margin-top:0.3rem;">Bienvenido, {{ session.nombre }}</p>
+  </div>
+  <div class="neon-line-red"></div>
+
+  <!-- STATS -->
+  <div class="grid-4" style="margin: 2rem 0;">
+    <div class="stat-card" style="border-color:#FFE60033;">
+      <span class="stat-number text-yellow">{{ total_users }}</span>
+      <span class="stat-label">Total Usuarios</span>
+    </div>
+    <div class="stat-card" style="border-color:#00CFFF33;">
+      <span class="stat-number text-blue">{{ total_pacientes }}</span>
+      <span class="stat-label">Pacientes</span>
+    </div>
+    <div class="stat-card" style="border-color:#00FF8733;">
+      <span class="stat-number text-green">{{ total_especialistas }}</span>
+      <span class="stat-label">Especialistas</span>
+    </div>
+    <div class="stat-card" style="border-color:#FF2D5533;">
+      <span class="stat-number text-red">{{ total_evaluaciones }}</span>
+      <span class="stat-label">Evaluaciones</span>
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2rem;">
+    <a href="{{ url_for('registro') }}" class="btn btn-yellow">+ Nuevo Usuario</a>
+    <a href="{{ url_for('reportes') }}" class="btn btn-blue">Ver Reportes</a>
+  </div>
+
+  <!-- USERS TABLE -->
+  <div class="card" style="border-color:#222;">
+    <h3 style="margin-bottom:1.2rem; font-size:0.85rem; letter-spacing:0.1em; color:var(--blue);">USUARIOS REGISTRADOS</h3>
+    <div style="overflow-x:auto;">
+      <table class="neon-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Registro</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in usuarios %}
+          <tr>
+            <td>{{ u.nombre }}</td>
+            <td style="color:#666;">{{ u.email }}</td>
+            <td>
+              {% if u.rol == 'admin' %}
+                <span class="badge badge-red">Admin</span>
+              {% elif u.rol == 'especialista' %}
+                <span class="badge badge-blue">Especialista</span>
+              {% else %}
+                <span class="badge badge-green">Paciente</span>
+              {% endif %}
+            </td>
+            <td style="color:#555; font-size:0.85rem;">{{ u.fecha_registro.strftime('%d/%m/%Y') if u.fecha_registro else '—' }}</td>
+            <td>
+              {% if str(u._id) != session.user_id %}
+              <a href="{{ url_for('eliminar_usuario', user_id=u._id) }}"
+                 onclick="return confirm('¿Eliminar este usuario?')"
+                 style="color:var(--red); font-size:0.8rem; text-decoration:none; font-weight:700;">
+                Eliminar
+              </a>
+              {% else %}
+              <span style="color:#333; font-size:0.8rem;">—</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
